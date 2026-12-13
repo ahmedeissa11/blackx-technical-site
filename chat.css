@@ -1,0 +1,243 @@
+/* BLACK X — المساعد الرقمي. أنماط مستقلة بالكامل. */
+#bxchat, #bxchat *{box-sizing:border-box;margin:0;padding:0}
+#bxchat{
+  --bx-gold:#c9a45c; --bx-gold-2:#e7cf9a; --bx-gold-3:#8f6f33;
+  --bx-ink:#0b0a08; --bx-line:rgba(201,164,92,.26);
+  --bx-tx:#f4eee1; --bx-mut:#a89e8b;
+  font-family:Cairo,"Segoe UI",Tahoma,system-ui,sans-serif;
+  position:fixed; inset:auto auto 0 0; z-index:9999; direction:rtl;
+}
+#bxchat[dir="ltr"]{direction:ltr}
+
+/* ---------- زر الفتح: روبوت ودود ---------- */
+#bxchat .bx-launch{
+  position:fixed; left:16px; bottom:calc(16px + env(safe-area-inset-bottom,0px));
+  width:58px; height:58px; border-radius:50%; border:1px solid rgba(201,164,92,.55);
+  background:radial-gradient(120% 120% at 30% 20%,#1c1a15 0%,#0c0b09 60%,#080706 100%);
+  color:var(--bx-gold-2); cursor:pointer; display:grid; place-items:center;
+  box-shadow:0 12px 34px rgba(0,0,0,.55),0 0 0 1px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.06);
+  transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s ease,border-color .3s,opacity .25s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+#bxchat .bx-launch::before{
+  content:""; position:absolute; inset:-5px; border-radius:50%;
+  background:conic-gradient(from 0deg,transparent 0 62%,rgba(201,164,92,.55) 76%,rgba(231,207,154,.85) 82%,transparent 92% 100%);
+  opacity:.5; animation:bxspin 8s linear infinite; pointer-events:none;
+  mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 1px));
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 1px));
+}
+#bxchat .bx-launch:hover{transform:translateY(-2px) scale(1.03); border-color:rgba(231,207,154,.8)}
+#bxchat .bx-launch svg{width:32px;height:32px;display:block}
+#bxchat .bx-launch .bx-eye{animation:bxblink 6.5s infinite}
+#bxchat .bx-launch .bx-badge{
+  position:absolute; top:-2px; inset-inline-end:-2px; width:11px;height:11px;border-radius:50%;
+  background:linear-gradient(180deg,#48c48f,#0f7a52); box-shadow:0 0 0 2px #0b0a08,0 0 10px rgba(46,160,109,.65)
+}
+#bxchat.bx-open .bx-launch{transform:scale(.9); opacity:0; pointer-events:none}
+@keyframes bxspin{to{transform:rotate(360deg)}}
+@keyframes bxblink{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.15)}98%{transform:scaleY(1)}}
+
+/* ---------- اللوحة ---------- */
+#bxchat .bx-panel{
+  position:fixed; left:16px; bottom:calc(16px + env(safe-area-inset-bottom,0px));
+  width:min(392px,calc(100vw - 24px)); height:min(648px,calc(100dvh - 92px));
+  display:flex; flex-direction:column; overflow:hidden;
+  border-radius:22px; border:1px solid rgba(201,164,92,.30);
+  background:linear-gradient(180deg,rgba(24,22,18,.97) 0%,rgba(12,11,9,.98) 42%,rgba(9,8,7,.99) 100%);
+  box-shadow:0 30px 80px rgba(0,0,0,.65),0 0 0 1px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.05);
+  backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px);
+  transform-origin:bottom left;
+  transform:translateY(10px) scale(.985); opacity:0; pointer-events:none;
+  transition:transform .38s cubic-bezier(.22,1,.36,1),opacity .26s ease;
+  will-change:transform,opacity;
+}
+#bxchat .bx-panel::before{
+  content:""; position:absolute; inset:0 0 auto 0; height:1px;
+  background:linear-gradient(90deg,transparent,rgba(231,207,154,.75),transparent)
+}
+#bxchat.bx-open .bx-panel{transform:translateY(0) scale(1); opacity:1; pointer-events:auto}
+
+#bxchat .bx-head{
+  display:flex; align-items:center; gap:11px; padding:13px 14px;
+  border-bottom:1px solid rgba(201,164,92,.16);
+  background:linear-gradient(180deg,rgba(201,164,92,.10),rgba(201,164,92,0));
+  flex:0 0 auto;
+}
+#bxchat .bx-mark{
+  width:38px;height:38px;border-radius:12px; display:grid;place-items:center; flex:0 0 auto;
+  border:1px solid rgba(201,164,92,.42); background:linear-gradient(160deg,#1a1813,#0c0b09);
+  color:var(--bx-gold-2); box-shadow:inset 0 1px 0 rgba(255,255,255,.06)
+}
+#bxchat .bx-mark svg{width:24px;height:24px}
+#bxchat .bx-mark .bx-eye{animation:bxblink 6.5s infinite}
+#bxchat .bx-ttl{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+#bxchat .bx-ttl b{font-size:13.5px;font-weight:800;letter-spacing:.2px;color:#f6f0e2;display:flex;align-items:center;gap:6px}
+#bxchat .bx-ttl b span{font-weight:600;font-size:9.5px;letter-spacing:2.4px;color:var(--bx-gold);opacity:.9}
+#bxchat .bx-ttl i{font-style:normal;font-size:10.5px;color:#9ec9b4;display:flex;align-items:center;gap:5px}
+#bxchat .bx-dot{width:5px;height:5px;border-radius:50%;background:#2ea06d;box-shadow:0 0 9px rgba(46,160,109,.95)}
+#bxchat .bx-x{
+  width:32px;height:32px;border-radius:9px;border:1px solid rgba(201,164,92,.20);background:transparent;
+  color:#cbbfa8;cursor:pointer;display:grid;place-items:center;flex:0 0 auto;transition:.25s
+}
+#bxchat .bx-x:hover{border-color:rgba(201,164,92,.5);color:#fff;background:rgba(201,164,92,.08)}
+
+/* ---------- منطقة الرسائل ---------- */
+#bxchat .bx-body{
+  flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain;
+  padding:16px 14px 12px; display:flex; flex-direction:column; gap:10px;
+  scrollbar-width:thin; scrollbar-color:rgba(201,164,92,.4) transparent;
+  scroll-behavior:smooth; -webkit-overflow-scrolling:touch;
+}
+#bxchat .bx-body::-webkit-scrollbar{width:5px}
+#bxchat .bx-body::-webkit-scrollbar-thumb{background:rgba(201,164,92,.35);border-radius:99px}
+
+#bxchat .bx-row{display:flex; flex-direction:column; gap:8px; max-width:100%; animation:bxin .4s cubic-bezier(.22,1,.36,1) both}
+#bxchat .bx-row.user{align-items:flex-end}
+#bxchat .bx-row.bot{align-items:flex-start}
+@keyframes bxin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+#bxchat .bx-msg{
+  max-width:86%; font-size:13px; line-height:1.62; padding:10px 13px; border-radius:16px;
+  word-break:break-word; overflow-wrap:anywhere; white-space:pre-wrap;
+}
+#bxchat .bx-row.bot .bx-msg{
+  background:linear-gradient(165deg,rgba(32,29,24,.92),rgba(19,18,15,.94));
+  border:1px solid rgba(201,164,92,.17); color:var(--bx-tx);
+  border-start-start-radius:6px;
+}
+#bxchat .bx-row.bot .bx-msg b{color:var(--bx-gold-2);font-weight:700}
+#bxchat .bx-row.user .bx-msg{
+  background:linear-gradient(140deg,#12684a,#0a4432); color:#eaf6ef; font-weight:600;
+  border:1px solid rgba(201,164,92,.18); border-start-end-radius:6px;
+  box-shadow:0 8px 20px rgba(6,40,30,.45)
+}
+
+#bxchat .bx-cards{display:grid; grid-template-columns:1fr 1fr; gap:8px; width:100%; max-width:100%}
+#bxchat .bx-card{
+  display:flex; align-items:center; gap:9px; padding:8px; border-radius:14px; text-decoration:none;
+  background:rgba(255,255,255,.028); border:1px solid rgba(201,164,92,.20);
+  transition:transform .3s cubic-bezier(.22,1,.36,1),border-color .25s,background .25s; min-width:0
+}
+#bxchat .bx-card:hover{transform:translateY(-2px); border-color:rgba(201,164,92,.55); background:rgba(201,164,92,.07)}
+#bxchat .bx-thumb{
+  width:46px;height:46px;border-radius:11px;flex:0 0 auto;overflow:hidden;position:relative;
+  background:linear-gradient(150deg,#221f19,#100e0c); border:1px solid rgba(201,164,92,.22);
+  display:grid;place-items:center
+}
+#bxchat .bx-thumb img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.92) contrast(1.03)}
+#bxchat .bx-thumb span{font-family:"Aref Ruqaa",Cairo,serif;font-size:17px;color:var(--bx-gold-2);opacity:.92}
+#bxchat .bx-cinfo{min-width:0;display:flex;flex-direction:column;gap:2px}
+#bxchat .bx-cinfo b{font-size:12px;font-weight:700;color:#f2ecdd;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#bxchat .bx-cinfo i{font-style:normal;font-size:10px;color:var(--bx-mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#bxchat .bx-cinfo u{text-decoration:none;font-size:9.5px;color:var(--bx-gold);letter-spacing:.3px}
+
+#bxchat .bx-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px;width:100%;max-width:100%}
+#bxchat .bx-chip{
+  font:inherit; font-size:11px; font-weight:600; padding:7px 11px; border-radius:999px; cursor:pointer;
+  border:1px solid rgba(201,164,92,.34); background:rgba(201,164,92,.055); color:#e8dcc2;
+  transition:.25s; -webkit-tap-highlight-color:transparent; white-space:nowrap
+}
+#bxchat .bx-chip:hover{background:linear-gradient(140deg,#d9b876,#b4904a); color:#16130d; border-color:transparent}
+#bxchat .bx-cta{
+  display:inline-flex; align-items:center; gap:6px; font-size:11.5px; font-weight:700; text-decoration:none;
+  padding:9px 14px; border-radius:12px; color:#16130d;
+  background:linear-gradient(140deg,#e7cf9a,#c9a45c 55%,#a9863f);
+  box-shadow:0 8px 22px rgba(201,164,92,.20); border:1px solid rgba(231,207,154,.5);
+  transition:transform .25s,box-shadow .25s
+}
+#bxchat .bx-cta:hover{transform:translateY(-1px); box-shadow:0 10px 26px rgba(201,164,92,.3)}
+#bxchat .bx-cta.ghost{background:transparent; color:#e9dcc0; border:1px solid rgba(201,164,92,.38); box-shadow:none}
+#bxchat .bx-cta.ghost:hover{background:rgba(201,164,92,.10)}
+#bxchat .bx-links{display:flex;flex-wrap:wrap;gap:7px;width:100%}
+
+#bxchat .bx-typing{display:flex;align-items:center;gap:4px;padding:12px 14px}
+#bxchat .bx-typing i{width:6px;height:6px;border-radius:50%;background:var(--bx-gold);opacity:.55;animation:bxdot 1.15s infinite ease-in-out}
+#bxchat .bx-typing i:nth-child(2){animation-delay:.16s}
+#bxchat .bx-typing i:nth-child(3){animation-delay:.32s}
+@keyframes bxdot{0%,70%,100%{transform:translateY(0);opacity:.35}35%{transform:translateY(-4px);opacity:.95}}
+
+/* ---------- خانة الكتابة ---------- */
+#bxchat .bx-foot{
+  flex:0 0 auto; padding:10px 12px calc(11px + env(safe-area-inset-bottom,0px));
+  border-top:1px solid rgba(201,164,92,.14); background:linear-gradient(0deg,rgba(201,164,92,.05),transparent)
+}
+#bxchat .bx-form{display:flex; align-items:center; gap:8px}
+#bxchat .bx-in{
+  flex:1 1 auto; min-width:0; font:inherit; font-size:16px; color:var(--bx-tx);
+  background:rgba(255,255,255,.045); border:1px solid rgba(201,164,92,.24); border-radius:14px;
+  padding:11px 13px; outline:none; transition:border-color .25s,background .25s
+}
+#bxchat .bx-in::placeholder{color:#8d8474;font-size:13px}
+#bxchat .bx-in:focus{border-color:rgba(201,164,92,.6); background:rgba(255,255,255,.065)}
+#bxchat .bx-send{
+  width:42px;height:42px;flex:0 0 auto;border-radius:13px;cursor:pointer;border:1px solid rgba(231,207,154,.45);
+  background:linear-gradient(140deg,#e7cf9a,#c9a45c 55%,#a9863f); color:#16130d; display:grid;place-items:center;
+  transition:transform .25s,opacity .25s,box-shadow .25s; box-shadow:0 8px 20px rgba(201,164,92,.18)
+}
+#bxchat .bx-send:hover{transform:translateY(-1px)}
+#bxchat .bx-send:disabled{opacity:.45;cursor:default;transform:none}
+#bxchat .bx-send svg{width:17px;height:17px}
+#bxchat .bx-note{font-size:9px;color:#7d7566;text-align:center;margin-top:7px;letter-spacing:.2px}
+#bxchat .bx-note b{color:var(--bx-gold);font-weight:600}
+
+/* ---------- موبايل ---------- */
+@media (max-width:560px){
+  #bxchat .bx-launch{left:14px; bottom:calc(14px + env(safe-area-inset-bottom,0px)); width:54px;height:54px}
+  #bxchat .bx-panel{
+    left:8px; right:8px; width:auto; bottom:calc(8px + env(safe-area-inset-bottom,0px));
+    height:min(84dvh,660px); border-radius:20px; transform-origin:bottom center
+  }
+  #bxchat .bx-cards{grid-template-columns:1fr}
+  #bxchat .bx-msg{font-size:13.5px}
+  #bxchat .bx-body{padding:14px 12px 10px}
+  #bxchat .bx-chips{gap:6px}
+}
+@media (max-height:520px){
+  #bxchat .bx-panel{height:calc(100dvh - 16px); bottom:8px}
+}
+@media (prefers-reduced-motion:reduce){
+  #bxchat .bx-launch::before{animation:none}
+  #bxchat .bx-launch .bx-eye,#bxchat .bx-mark .bx-eye{animation:none}
+  #bxchat .bx-panel{transition:opacity .2s linear;transform:none}
+  #bxchat .bx-row{animation:none}
+  #bxchat .bx-typing i{animation:none}
+  #bxchat .bx-body{scroll-behavior:auto}
+}
+
+/* ---------- انتقال الافتتاح ---------- */
+#bxchat .bx-scrim{
+  position:fixed; inset:0; z-index:1; pointer-events:none; opacity:0;
+  background:radial-gradient(120% 90% at 18% 96%,rgba(10,9,7,.55),rgba(4,4,3,.72) 60%,rgba(3,3,2,.8));
+  -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px);
+  transition:opacity .34s ease;
+}
+#bxchat.bx-intro .bx-scrim{opacity:1}
+#bxchat .bx-panel{z-index:2}
+#bxchat .bx-launch{z-index:3}
+#bxchat.bx-intro .bx-panel{animation:bxPanelIn .52s cubic-bezier(.22,.61,.36,1) both}
+@keyframes bxPanelIn{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+#bxchat .bx-head{position:relative}
+#bxchat.bx-intro .bx-head::after{
+  content:""; position:absolute; left:0; right:0; top:0; height:1px;
+  background:linear-gradient(90deg,transparent,rgba(231,207,154,.95),transparent);
+  transform:scaleX(0); transform-origin:left center;
+  animation:bxSweep .62s cubic-bezier(.4,0,.2,1) .06s both;
+}
+@keyframes bxSweep{from{transform:scaleX(0);opacity:.15}to{transform:scaleX(1);opacity:1}}
+#bxchat.bx-intro .bx-mark svg [stroke]{stroke-dasharray:130;stroke-dashoffset:130;animation:bxDraw .6s cubic-bezier(.4,0,.2,1) .1s both}
+@keyframes bxDraw{from{stroke-dashoffset:130;opacity:.35}to{stroke-dashoffset:0;opacity:1}}
+#bxchat.bx-intro .bx-row.bot:first-child{animation:bxWel .42s cubic-bezier(.22,1,.36,1) .34s both}
+#bxchat.bx-intro .bx-row.bot:nth-child(2){animation:bxWel .34s cubic-bezier(.22,1,.36,1) .5s both}
+#bxchat.bx-quick .bx-panel{transition:none!important}
+@keyframes bxWel{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+#bxchat .bx-launch::after{
+  content:""; position:absolute; inset:-9px; border-radius:50%; pointer-events:none;
+  background:radial-gradient(closest-side,rgba(231,207,154,.28),rgba(201,164,92,.10) 55%,transparent 78%);
+  opacity:.18; animation:bxBreathe 3.6s ease-in-out infinite alternate;
+}
+@keyframes bxBreathe{from{opacity:.14;transform:scale(.94)}to{opacity:.42;transform:scale(1.06)}}
+@media (prefers-reduced-motion:reduce){
+  #bxchat.bx-intro .bx-panel,#bxchat.bx-intro .bx-head::after,#bxchat.bx-intro .bx-mark svg [stroke],#bxchat.bx-intro .bx-row.bot:first-child{animation:none!important}
+  #bxchat .bx-launch::after{animation:none;opacity:.2}
+  #bxchat .bx-scrim{transition:none}
+}

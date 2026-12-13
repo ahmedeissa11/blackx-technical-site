@@ -1,0 +1,39 @@
+html,body{overflow-x:clip}
+.rq-hero{position:relative;padding:34px 0 6px}
+.rq-hero:before{content:"";position:absolute;inset:-90px 0 0;background:radial-gradient(560px 260px at 82% 0,rgba(198,158,54,.14),transparent),radial-gradient(420px 240px at 8% 20%,rgba(198,158,54,.06),transparent);pointer-events:none}
+.rq-hero .tag{margin-bottom:16px}
+.rq-hero h1{font-size:clamp(30px,7.2vw,50px);line-height:1.22;font-weight:900}
+.rq-hero h1 em{font-style:normal;color:var(--gold)}
+.rq-hero .lead{color:var(--mut);max-width:600px;margin-top:12px;font-size:15.5px}
+.rq-trust{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px;position:relative}
+.rq-trust span{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:var(--gold2);border:1px solid rgba(201,163,92,.28);background:rgba(201,163,92,.05);padding:6px 13px;border-radius:99px}
+.rq-trust svg{width:13px;height:13px;stroke:var(--gold);flex-shrink:0}
+.rq-card{position:relative;margin-top:24px;background:linear-gradient(170deg,#171410,#100e0b 60%);border:1px solid rgba(201,163,92,.22);border-radius:24px;padding:26px 22px;box-shadow:0 30px 70px -30px rgba(0,0,0,.7),inset 0 1px 0 rgba(232,199,106,.07)}
+@media(min-width:760px){.rq-card{padding:34px 32px}}
+.rq-sec{display:flex;align-items:center;gap:10px;margin:4px 0 16px;font-size:12px;letter-spacing:1px;color:var(--gold2);font-weight:700}
+.rq-sec:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(201,163,92,.35),transparent)}
+.fm2{display:grid;gap:14px;margin-top:0}
+.fm2 label{font-size:12.5px;color:var(--mut);display:grid;gap:7px;font-weight:600}
+.fm2 label .rq-star{color:var(--gold);margin-inline-start:2px}
+.fm2 input,.fm2 select,.fm2 textarea{background:rgba(255,255,255,.028);border:1px solid #2c2719;color:var(--tx);padding:13px 15px;border-radius:14px;font:inherit;font-size:14.5px;transition:border-color .25s,box-shadow .25s,background .25s;width:100%}
+.fm2 input::placeholder,.fm2 textarea::placeholder{color:#6b6252}
+.fm2 input:focus,.fm2 select:focus,.fm2 textarea:focus{outline:0;border-color:rgba(201,163,92,.75);box-shadow:0 0 0 3px rgba(201,163,92,.14);background:rgba(201,163,92,.04)}
+.fm2 select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c9a45c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:left 14px center;background-size:15px;padding-inline-end:15px;cursor:pointer}
+.fm2 select:invalid{color:#6b6252}
+.fm2 textarea{min-height:130px;resize:vertical}
+.fm2 .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.fm2 .two{grid-template-columns:1fr}}
+.err{color:#ff8a7a;font-size:12.5px;min-height:0}
+.note{padding:14px;border-radius:14px;border:1px solid rgba(201,163,92,.35);background:rgba(201,163,92,.06);font-size:14px;color:var(--gold2)}
+.rq-sub-wrap{margin-top:8px;display:grid;justify-items:center;gap:10px}
+.rq-sub{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-width:230px;padding:15px 34px;border-radius:99px;border:0;cursor:pointer;background:rgba(255,255,255,.045);backdrop-filter:blur(10px) saturate(1.2);-webkit-backdrop-filter:blur(10px) saturate(1.2);color:var(--gold2);font:inherit;font-weight:800;font-size:16px;box-shadow:inset 0 0 0 1px rgba(201,163,92,.22),inset 0 1px 0 rgba(255,255,255,.06);transition:transform .25s}
+.rq-sub:hover{transform:translateY(-2px)}
+.rq-sub:active{transform:scale(.97)}
+@property --ang{syntax:'<angle>';initial-value:0deg;inherits:false}
+.rq-sub:before{content:"";position:absolute;inset:-1px;border-radius:99px;padding:1.8px;background:conic-gradient(from var(--ang),rgba(201,164,92,0) 0deg,rgba(201,164,92,.25) 25deg,#c9a45c 55deg,#f2dcab 70deg,#c9a45c 85deg,rgba(201,164,92,.25) 115deg,rgba(201,164,92,0) 140deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;animation:bxrot 4.6s linear infinite;pointer-events:none}
+@keyframes bxrot{to{--ang:360deg}}
+@media(prefers-reduced-motion:reduce){.rq-sub:before{animation:none}}
+.rq-sub svg{width:17px;height:17px;stroke:var(--gold2)}
+.rq-hint{font-size:12px;color:var(--mut)}
+.rq-foot{margin-top:40px}
+main.pg{padding-left:20px;padding-right:20px}

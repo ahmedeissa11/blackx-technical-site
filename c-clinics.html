@@ -1,0 +1,18 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>تصاميم | Black X Technical</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="site.css?v=10"></head><body>
+<header class="top"><div class="wrap"><a class="logo" href="index.html"><img src="logo.png" alt="Black X" width="36" height="36" style="border-radius:9px"><span>BLACK X<small>TECHNICAL</small></span></a><a class="btn" href="https://wa.me/000000000000">ابدأ مشروعك</a></div></header>
+<div class="wrap"><div class="crumbs"><a href="index.html">الرئيسية</a> / <span id="cn"></span></div><div class="chead"><span class="chip" id="ci"></span><h1 id="ct"></h1></div><div class="cbar"></div>
+<div class="pills" id="pl"></div><input id="s" placeholder="ابحث باسم التصميم أو النوع…" aria-label="بحث" style="width:100%;background:var(--panel);border:1px solid var(--line);color:var(--tx);padding:14px;border-radius:14px;font:inherit;margin:14px 0 6px"><p id="cnt" style="color:var(--mut);font-size:12px;margin-bottom:12px"></p><div class="tgrid" id="tg"></div></div>
+<footer><div class="wrap">اسحب جوه الموبايل لتجربة التصميم، أو افتحه بملء الشاشة.</div></footer>
+<script src="data.js"></script><script src="icons.js?v=5"></script><script>
+var id=location.pathname.split('/').pop(),c=BX.cats.find(function(x){return x.id==id})||BX.cats[0];
+document.title=c.ar+' | Black X Technical';cn.textContent=c.ar;ci.innerHTML=svg(c.id);ct.textContent='تصاميم '+c.ar;
+pl.innerHTML=BX.cats.map(function(x){return '<a href="/c/'+x.id+'" class="'+(x==c?'on':'')+'">'+x.ar+'</a>'}).join('');
+function draw(){var q=(document.getElementById('s').value||'').trim();tg.innerHTML='';
+var O={formal:0,casual:1,play:2};var list=c.t.filter(function(t){return !q||t.ar.indexOf(q)>-1||t.s.indexOf(q)>-1});
+document.getElementById('cnt').textContent=list.length?('عدد التصاميم: '+list.length):'مفيش تصميم بالاسم ده - جرب كلمة تانية';
+list.slice().sort(function(a,b){return (O[a.st]-O[b.st])||(a.n-b.n)}).forEach(function(t,ix){var src=t.ext||('/t/'+c.id+'/'+t.n+'/');
+tg.insertAdjacentHTML('beforeend','<div class="tcard" style="--i:'+(ix%6)+'"><a class="plink" href="/v/'+c.id+'/'+t.n+'" aria-label="'+t.ar+'"><div class="phone"><div class="scr"><iframe loading="lazy" title="'+t.ar+'" src="'+src+'" style="pointer-events:none"></iframe>'+(t.hideTop?'<div class="topcvr"></div>':'')+'</div></div></a><div class="tmeta"><div><h4>'+t.ar+'</h4><p>'+t.s+'</p></div><a href="/v/'+c.id+'/'+t.n+'">التفاصيل</a></div></div>')});
+fit()}draw();document.getElementById('s').addEventListener('input',draw);
+function fit(){document.querySelectorAll('.scr').forEach(function(s){var f=s.firstChild;var k=s.clientWidth/390;f.style.transform='scale('+k+')';f.style.height=(s.clientHeight/k)+'px'})}
+addEventListener('resize',fit);fit();setTimeout(fit,300);
+</script><script src="nav.js?v=10"></script><script src="app.js?v=2"></script><link rel="stylesheet" href="chat.css?v=8"><script src="chat.js?v=22" defer></script></body></html>

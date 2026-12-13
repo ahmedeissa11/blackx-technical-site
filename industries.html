@@ -1,0 +1,80 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>الصناعات والتصاميم | Black X Technical</title><meta name="description" content="تصفح تصاميم المواقع حسب النشاط: مطاعم، كافيهات، عيادات، عقارات وأكثر."><meta property="og:title" content="الصناعات والتصاميم | Black X Technical"><meta property="og:description" content="تصفح تصاميم المواقع حسب النشاط: مطاعم، كافيهات، عيادات، عقارات وأكثر."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="site.css?v=10"><style>
+.cath{padding:30px 0 8px;text-align:center}
+.cath-t{font-size:clamp(34px,8.4vw,56px);font-weight:900;line-height:1.22;margin:0}
+.cath-t .u{position:relative;white-space:nowrap}
+.cath-t .u svg{position:absolute;right:0;left:0;bottom:-8px;width:100%;height:12px;color:var(--gold)}
+.cath-s{color:var(--mut);margin:16px 0 0;font-size:15px}
+.csrow{position:relative;display:flex;align-items:center;margin:24px 0 20px;background:var(--panel);border:1px solid var(--line);border-radius:16px;transition:border-color .3s}
+.csrow:focus-within{border-color:var(--gold2)}
+.csrow .sic{width:44px;display:grid;place-items:center;color:var(--gold2);flex-shrink:0}
+.csrow .sic svg{width:17px;height:17px}
+.csrow input{flex:1;min-width:0;background:none;border:0;outline:none;color:var(--tx);font:inherit;font-size:14px;padding:14px 0}
+.csrow input::placeholder{color:var(--mut)}
+.csrow .dv{width:1px;align-self:stretch;margin:9px 0;background:var(--line)}
+.cfbtn{display:flex;align-items:center;gap:7px;background:none;border:0;color:var(--tx);font:inherit;font-weight:800;font-size:13.5px;padding:0 16px;align-self:stretch;cursor:pointer;flex-shrink:0;-webkit-tap-highlight-color:transparent}
+.cfbtn svg{width:15px;height:15px;color:var(--gold2)}
+.cdrop{position:absolute;top:calc(100% + 8px);right:0;left:0;z-index:60;background:rgba(23,19,13,.88);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border:1px solid #2e281c;border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,.55);padding:8px;opacity:0;visibility:hidden;transform:translateY(-8px) scale(.985);transform-origin:top center;transition:opacity .4s cubic-bezier(.22,.9,.24,1),transform .45s cubic-bezier(.22,.9,.24,1),visibility 0s .45s;text-align:right}
+.cdrop.open{opacity:1;visibility:visible;transform:none;transition:opacity .35s cubic-bezier(.22,.9,.24,1),transform .45s cubic-bezier(.22,.9,.24,1),visibility 0s}
+.drow{display:flex;align-items:center;gap:10px;width:100%;text-align:right;background:none;border:0;border-radius:12px;padding:12px;color:var(--tx);font:inherit;font-size:14px;font-weight:700;cursor:pointer;transition:background .2s,color .2s;-webkit-tap-highlight-color:transparent}
+.drow:hover{background:rgba(232,199,106,.06)}
+.drow .ck{width:17px;height:17px;flex-shrink:0;color:var(--gold);opacity:0;transition:opacity .2s}
+.drow.on .ck{opacity:1}
+.drow.on{color:var(--gold2)}
+.drow .nm{flex:1}
+.cgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.pgca{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);aspect-ratio:390/190;display:block;background:#0d0b08;animation:cardIn .55s cubic-bezier(.22,.9,.24,1) both;animation-delay:calc(var(--i)*40ms)}
+.pgca img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.22,.9,.24,1)}
+.pgca:hover img{transform:scale(1.06)}
+.pgca .ov{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,7,5,0) 16%,rgba(8,7,5,.45) 48%,rgba(8,7,5,.95) 100%)}
+.pgca .tx{position:absolute;right:13px;left:13px;bottom:11px;display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+.pgca .tx b{font-size:16px;font-weight:900;line-height:1.34;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-shadow:0 2px 10px rgba(0,0,0,.55)}
+.pgca .go{color:var(--gold2);font-size:11px;font-weight:700;display:inline-flex;align-items:center;gap:4px;margin-top:0;line-height:1.2}
+.pgca .go svg{width:12px;height:12px}
+.pgca .bdg{position:absolute;top:10px;left:10px;z-index:2;font-size:10px;font-weight:700;color:var(--mut);border:1px solid var(--line);border-radius:99px;padding:3px 9px;background:rgba(10,9,7,.55)}
+@media(max-width:640px){.pgca{aspect-ratio:auto;height:132px}}
+.pgca.soon{pointer-events:none}
+.pgca.soon img{filter:grayscale(.55) brightness(.55)}
+.cempty{display:none;text-align:center;color:var(--mut);padding:40px 0;font-size:14px}
+@keyframes cardIn{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+@media(min-width:700px){.cgrid{grid-template-columns:repeat(3,1fr)}}
+</style></head><body><header class="top"><div class="wrap"><a class="logo" href="index.html"><img src="logo.png" alt="Black X" width="36" height="36" style="border-radius:9px"><span>BLACK X<small>TECHNICAL</small></span></a><a class="btn" href="request.html">اطلب مشروعك</a></div></header><main class="wrap pg">
+<div class="cath">
+<h1 class="cath-t">اختار <span class="u">مجال مشروعك<svg viewBox="0 0 120 12" fill="none" preserveAspectRatio="none"><path d="M2 9C30 3 62 2.5 118 7.5" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span></h1>
+<p class="cath-s">اكتشف تصاميم وتجارب تناسب نشاطك</p>
+</div>
+<div class="csrow" id="csrow">
+<span class="sic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span>
+<input id="s" placeholder="ابحث عن مجال (مثل: مطاعم، عيادات...)" aria-label="بحث">
+<span class="dv"></span>
+<button class="cfbtn" id="fBtn" type="button" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span id="fLab">تصفية</span></button>
+<div class="cdrop" id="fDrop"></div>
+</div>
+<div class="cgrid" id="gr"></div>
+<p class="cempty" id="cempty">مفيش مجال بالاسم ده — جرّب كلمة تانية.</p>
+</main><footer><div class="wrap">© Black X Technical · Black X Group 2026 · من أول الخط لحد المفتاح</div></footer><script src="nav.js?v=10"></script><script src="data.js"></script><script src="icons.js?v=5"></script><script>
+var EN={restaurants:'restaurants food',cafes:'cafes coffee',realestate:'real estate',pharmacies:'pharmacy',clinics:'clinics medical',companies:'companies corporate',ecommerce:'ecommerce shop',education:'education',beauty:'beauty salon',fitness:'fitness gym',hotel:'hotel tourism',factory:'factory industrial',car:'car automotive',entertainment:'entertainment',events:'events',homeservices:'home services',finance:'finance insurance',legal:'legal',agri:'agriculture energy',tech:'tech saas',org:'organizations',mental:'mental health'};
+var gmap={};G.forEach(function(x){gmap[x[1]]=x[0]});
+var CK='<svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>';
+var GO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>';
+var FL=[['all','الكل'],['live','المتاح الآن'],['soon','قريباً']];
+var cur='all';
+var drop=document.getElementById('fDrop'),fBtn=document.getElementById('fBtn'),fLab=document.getElementById('fLab');
+drop.innerHTML=FL.map(function(f,i){return '<button class="drow'+(i===0?' on':'')+'" data-f="'+f[0]+'" type="button">'+CK+'<span class="nm">'+f[1]+'</span></button>'}).join('');
+fBtn.addEventListener('click',function(e){e.stopPropagation();var o=drop.classList.toggle('open');fBtn.setAttribute('aria-expanded',String(o))});
+document.addEventListener('click',function(e){if(drop.classList.contains('open')&&!document.getElementById('csrow').contains(e.target)){drop.classList.remove('open');fBtn.setAttribute('aria-expanded','false')}});
+drop.addEventListener('click',function(e){var r=e.target.closest&&e.target.closest('.drow');if(!r)return;cur=r.getAttribute('data-f');drop.querySelectorAll('.drow').forEach(function(x){x.classList.toggle('on',x===r)});fLab.textContent=cur==='all'?'تصفية':r.querySelector('.nm').textContent;drop.classList.remove('open');draw(document.getElementById('s').value.trim())});
+function draw(q){
+ q=(q||'').toLowerCase();var i=0;
+ var html=G.map(function(g){
+  var n=g[0],k=g[1],live=LIVE.indexOf(k)>-1;
+  if(cur!=='all'&&((cur==='live')!==live))return '';
+  if(q&&n.indexOf(q)<0&&(EN[k]||'').indexOf(q)<0)return '';
+  var st='style="--i:'+(i++)+'"';
+  return live?'<a class="pgca" href="/c/'+k+'" '+st+'><img src="'+GIMG[k]+'" alt="'+n+'" loading="lazy"><i class="ov"></i><span class="tx"><b>'+n+'</b><span class="go">استكشف القوالب '+GO+'</span></span></a>'
+   :'<a class="pgca soon" '+st+'><img src="'+GIMG[k]+'" alt="'+n+'" loading="lazy"><i class="ov"></i><span class="bdg">قريباً</span><span class="tx"><b>'+n+'</b></span></a>'
+ }).join('');
+ document.getElementById('gr').innerHTML=html;
+ document.getElementById('cempty').style.display=i?'none':'block';
+}
+draw('');document.getElementById('s').addEventListener('input',function(e){draw(e.target.value.trim())});
+</script><link rel="stylesheet" href="chat.css?v=8"><script src="chat.js?v=22" defer></script></body></html>
